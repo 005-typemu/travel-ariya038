@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ที่เที่ยว | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Bootstrap 5 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css">
+  <style>
+    :root {
+      --brand-dark: #274734;
+      --brand-mid: #3f6b50;
+      --brand-light: #eef5f0;
+      --brand-border: #d1e2d7;
+    }
+
+    /* ส่วนค้นหา */
+    .search-box {
+      background: var(--brand-light);
+      border: 1px solid var(--brand-border);
+      border-radius: 0.75rem;
+      padding: 1.25rem;
+      margin-bottom: 2rem;
+    }
+
+    .search-box .form-control,
+    .search-box .form-select {
+      border: 1px solid #b8cbbd;
+    }
+
+    .search-box .form-control:focus,
+    .search-box .form-select:focus {
+      border-color: var(--brand-dark);
+      box-shadow: 0 0 0 0.2rem rgba(39, 71, 52, 0.15);
+    }
+
+    .district-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--brand-dark);
+      color: var(--brand-dark);
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 0.3rem 0.9rem;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .chip-btn:hover {
+      background: var(--brand-light);
+    }
+
+    .chip-btn.active {
+      background: var(--brand-dark);
+      color: #ffffff;
+    }
+
+    /* หัวข้ออำเภอ */
+    .district-section {
+      margin-bottom: 2.5rem;
+    }
+
+    .district-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      border-bottom: 2px solid var(--brand-dark);
+      padding-bottom: 0.4rem;
+      margin-bottom: 1rem;
+      color: var(--brand-dark);
+    }
+
+    .district-heading .count-badge {
+      font-size: 0.75rem;
+      background: var(--brand-dark);
+      color: #fff;
+    }
+
+    /* การ์ดสถานที่ */
+    .place-card {
+      height: 100%;
+      border: 1px solid var(--brand-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .place-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0.5rem 1rem rgba(39, 71, 52, 0.15);
+    }
+
+    .place-card .card-img-top {
+      height: 170px;
+      object-fit: cover;
+    }
+
+    .place-card .img-placeholder {
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--brand-mid), var(--brand-dark));
+      color: #fff;
+    }
+
+    .place-card .badge-district {
+      background: var(--brand-light);
+      color: var(--brand-dark);
+      border: 1px solid var(--brand-border);
+      font-weight: normal;
+    }
+
+    #noResults {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+        <li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container-fluid px-0">
+      <h1>แหล่งท่องเที่ยวแนะนำ</h1>
+      <p class="text-muted">ค้นหาสถานที่ท่องเที่ยวในจังหวัดประจวบคีรีขันธ์ แยกตามอำเภอ พิมพ์ชื่อสถานที่หรือชื่ออำเภอเพื่อค้นหา</p>
+
+      <!-- กล่องค้นหา -->
+      <div class="search-box">
+        <div class="row g-2 align-items-center">
+          <div class="col-12 col-md-8">
+            <label for="searchInput" class="form-label fw-bold mb-1">ค้นหาสถานที่ / อำเภอ</label>
+            <input type="search" id="searchInput" class="form-control" placeholder="เช่น เขาช่องกระจก, หัวหิน, อ่าวมะนาว...">
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="districtSelect" class="form-label fw-bold mb-1">เลือกอำเภอ</label>
+            <select id="districtSelect" class="form-select">
+              <option value="all">ทุกอำเภอ</option>
+              <option value="เมืองประจวบคีรีขันธ์">อำเภอเมืองประจวบคีรีขันธ์</option>
+              <option value="หัวหิน">อำเภอหัวหิน</option>
+              <option value="ปราณบุรี">อำเภอปราณบุรี</option>
+              <option value="สามร้อยยอด">อำเภอสามร้อยยอด</option>
+              <option value="กุยบุรี">อำเภอกุยบุรี</option>
+              <option value="ทับสะแก">อำเภอทับสะแก</option>
+              <option value="บางสะพาน">อำเภอบางสะพาน</option>
+              <option value="บางสะพานน้อย">อำเภอบางสะพานน้อย</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- ปุ่มกรองด่วนรายอำเภอ -->
+        <div class="district-chips" id="districtChips">
+          <button type="button" class="chip-btn active" data-district="all">ทั้งหมด</button>
+          <button type="button" class="chip-btn" data-district="เมืองประจวบคีรีขันธ์">เมืองประจวบฯ</button>
+          <button type="button" class="chip-btn" data-district="หัวหิน">หัวหิน</button>
+          <button type="button" class="chip-btn" data-district="ปราณบุรี">ปราณบุรี</button>
+          <button type="button" class="chip-btn" data-district="สามร้อยยอด">สามร้อยยอด</button>
+          <button type="button" class="chip-btn" data-district="กุยบุรี">กุยบุรี</button>
+          <button type="button" class="chip-btn" data-district="ทับสะแก">ทับสะแก</button>
+          <button type="button" class="chip-btn" data-district="บางสะพาน">บางสะพาน</button>
+          <button type="button" class="chip-btn" data-district="บางสะพานน้อย">บางสะพานน้อย</button>
+        </div>
+      </div>
+
+      <div id="noResults" class="alert alert-warning">ไม่พบสถานที่ที่ตรงกับคำค้นหา ลองคำอื่น หรือเลือก "ทั้งหมด"</div>
+
+      <div id="placesContainer"></div>
+    </div>
+
+    <div class="text-center mt-3 mb-4">
+      <a class="button" href="plan.html">จัดแผนเที่ยวหนึ่งวัน</a>
+    </div>
+  </main>
+
+  <footer>
+    <p>อริยา038 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // ข้อมูลสถานที่ท่องเที่ยว แยกตามอำเภอ
+    // img: ถ้ามีไฟล์รูปจริงให้ใส่ path, ถ้าไม่มีให้ใส่ null แล้วระบบจะใช้ไอคอนแทน
+    const placesData = [
+      {
+        district: "เมืองประจวบคีรีขันธ์",
+        places: [
+          { name: "อ่าวมะนาว", img: "images/aomanow.jpg", desc: "ชายหาดโค้งสวย จุดถ่ายรูปป้าย We Love อ่าวมะนาว ชมพระอาทิตย์ขึ้นยามเช้า", icon: "🏖️" },
+          { name: "เขาช่องกระจก", img: "images/Kaow.jpg", desc: "วัดบนยอดเขา มองเห็นตัวเมืองและอ่าวประจวบคีรีขันธ์แบบพาโนรามา", icon: "⛰️" },
+          { name: "จุดชมวิวเขาช่องกระจก", img: "images/KLM.jpg", desc: "จุดชมวิวมุมสูง เห็นแนวอ่าวและเกาะแก่งโดยรอบเมืองประจวบฯ", icon: "🌄" },
+          { name: "ศาลหลักเมืองประจวบคีรีขันธ์", img: "images/lukmuang.jpg", desc: "ศาสนสถานศักดิ์สิทธิ์คู่เมือง สถาปัตยกรรมไทยสีแดงโดดเด่น", icon: "🛕" },
+          { name: "สะพานปลาประจวบคีรีขันธ์", img: "images/sapanpla.jpg", desc: "ชมวิถีชีวิตชาวประมงและพระอาทิตย์ตกริมทะเล", icon: "🌅" },
+          { name: "ตลาดของฝากท้องถิ่น", img: "images/market1.jpg", desc: "เลือกซื้อของแห้ง อาหารทะเลแปรรูป และของฝากขึ้นชื่อประจำจังหวัด", icon: "🛍️" }
+        ]
+      },
+      {
+        district: "หัวหิน",
+        places: [
+          { name: "Quality Time Farm Stay Hua Hin", img: null, desc: "ฟาร์มสเตย์บรรยากาศชนบท ใกล้ชิดสัตว์เลี้ยงและทุ่งหญ้า", icon: "🐐" },
+          { name: "ชายหาดหัวหิน", img: null, desc: "หาดทรายขาวชื่อดัง มีกิจกรรมขี่ม้าชายหาดและร้านอาหารริมทะเล", icon: "🏖️" }
+        ]
+      },
+      {
+        district: "ปราณบุรี",
+        places: [
+          { name: "วนอุทยานท้าวโกษา", img: null, desc: "จุดชมวิวชายฝั่งทะเลและป่าชายเลนธรรมชาติ", icon: "🌲" },
+          { name: "ฟาร์มแพะหลังเขื่อนปราณ", img: null, desc: "ฟาร์มแพะให้อาหารสัตว์ เหมาะสำหรับครอบครัวและเด็ก", icon: "🐑" }
+        ]
+      },
+      {
+        district: "สามร้อยยอด",
+        places: [
+          { name: "ล่องเรือคลองเขาแดง (อุทยานแห่งชาติเขาสามร้อยยอด)", img: null, desc: "ล่องเรือชมถ้ำและป่าชายเลนในเขตอุทยานแห่งชาติ", icon: "🚤" }
+        ]
+      },
+      {
+        district: "กุยบุรี",
+        places: [
+          { name: "ซาฟารีเมืองไทย อุทยานแห่งชาติกุยบุรี", img: null, desc: "ชมช้างป่าและสัตว์ป่าในพื้นที่อนุรักษ์ธรรมชาติ", icon: "🐘" }
+        ]
+      },
+      {
+        district: "ทับสะแก",
+        places: [
+          { name: "ศูนย์การเรียนรู้ กฟผ. ทับสะแก", img: null, desc: "แหล่งเรียนรู้ด้านพลังงานและธรรมชาติสำหรับครอบครัว", icon: "📚" },
+          { name: "บ้านสวนวิทยา ชุมชนทุ่งประดู่", img: null, desc: "ท่องเที่ยวเชิงเกษตรและวิถีชุมชน", icon: "🌾" }
+        ]
+      },
+      {
+        district: "บางสะพาน",
+        places: [
+          { name: "ถ้ำม้าร้อง", img: null, desc: "ถ้ำหินปูนธรรมชาติ เหมาะสำหรับผู้ชื่นชอบการผจญภัย", icon: "🕳️" },
+          { name: "อุทยานแห่งชาติอ่าวสยาม", img: null, desc: "ผืนป่าและชายหาดที่ยังคงความสมบูรณ์ของธรรมชาติ", icon: "🌴" }
+        ]
+      },
+      {
+        district: "บางสะพานน้อย",
+        places: [
+          { name: "จุดชมวิวเขาโพธิ์", img: null, desc: "จุดชมวิวทะเลหมอกและทิวทัศน์เมืองบางสะพานน้อย", icon: "🌫️" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("placesContainer");
+    const noResults = document.getElementById("noResults");
+    const searchInput = document.getElementById("searchInput");
+    const districtSelect = document.getElementById("districtSelect");
+    const chipButtons = document.querySelectorAll(".chip-btn");
+
+    let currentDistrict = "all";
+
+    // สร้างการ์ด HTML ของสถานที่หนึ่งแห่ง
+    function createPlaceCard(place, district) {
+      const imgHtml = place.img
+        ? `<img src="${place.img}" class="card-img-top" alt="${place.name}">`
+        : `<div class="img-placeholder">${place.icon}</div>`;
+
+      return `
+        <div class="col-sm-6 col-lg-4 place-item">
+          <div class="card place-card">
+            ${imgHtml}
+            <div class="card-body">
+              <span class="badge badge-district mb-2">อำเภอ${district}</span>
+              <h3 class="h6 card-title">${place.name}</h3>
+              <p class="card-text small text-muted">${place.desc}</p>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    // วาดการ์ดทั้งหมด แยกเป็นหัวข้อตามอำเภอ
+    function renderPlaces() {
+      container.innerHTML = "";
+      let totalVisible = 0;
+
+      placesData.forEach(group => {
+        if (currentDistrict !== "all" && group.district !== currentDistrict) return;
+
+        const keyword = searchInput.value.trim().toLowerCase();
+        const matched = group.places.filter(p =>
+          p.name.toLowerCase().includes(keyword) ||
+          group.district.toLowerCase().includes(keyword)
+        );
+
+        if (matched.length === 0) return;
+
+        totalVisible += matched.length;
+
+        const section = document.createElement("section");
+        section.className = "district-section";
+        section.innerHTML = `
+          <div class="district-heading">
+            <h2 class="h4 mb-0">อำเภอ${group.district}</h2>
+            <span class="badge count-badge rounded-pill">${matched.length} สถานที่</span>
+          </div>
+          <div class="row g-3">
+            ${matched.map(p => createPlaceCard(p, group.district)).join("")}
+          </div>
+        `;
+        container.appendChild(section);
+      });
+
+      noResults.style.display = totalVisible === 0 ? "block" : "none";
+    }
+
+    // กรองตามอำเภอที่เลือกจาก select หรือ chip ให้ตรงกัน
+    function setDistrict(district) {
+      currentDistrict = district;
+      districtSelect.value = district;
+      chipButtons.forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.district === district);
+      });
+      renderPlaces();
+    }
+
+    searchInput.addEventListener("input", renderPlaces);
+
+    districtSelect.addEventListener("change", (e) => {
+      setDistrict(e.target.value);
+    });
+
+    chipButtons.forEach(btn => {
+      btn.addEventListener("click", () => setDistrict(btn.dataset.district));
+    });
+
+    renderPlaces();
+  </script>
+</body>
+</html>

@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>วางแผนเที่ยว | เที่ยวบ้านเรา</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --brand-dark: #274734;
+      --brand-mid: #3f6b50;
+      --brand-light: #eef5f0;
+      --brand-border: #d1e2d7;
+    }
+
+    /* เส้นเวลา (timeline) ของแผนเที่ยว */
+    .timeline {
+      position: relative;
+      margin: 1.25rem 0;
+      padding-left: 1.75rem;
+      border-left: 3px solid var(--brand-border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: 1.75rem;
+    }
+
+    .timeline-item:last-child {
+      padding-bottom: 0;
+    }
+
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -2.28rem;
+      top: 0.2rem;
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      background: var(--brand-dark);
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 2px var(--brand-border);
+    }
+
+    .time-badge {
+      display: inline-block;
+      background: var(--brand-dark);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 0.85rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .timeline-item h3 {
+      margin: 0 0 0.4rem;
+      color: var(--brand-dark);
+    }
+
+    .timeline-item ul {
+      margin: 0;
+      padding-left: 1.2rem;
+    }
+
+    .timeline-item li {
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-item li span.note {
+      display: block;
+      color: #555555;
+      font-size: 0.9rem;
+    }
+
+    /* แผนที่ (ภาพประกอบ SVG ในตัว ไม่ต้องพึ่งอินเทอร์เน็ต/คีย์ API) */
+    .route-map-box {
+      border: 1px solid var(--brand-border);
+      border-radius: 0.75rem;
+      overflow: hidden;
+      margin: 1rem 0;
+      background: linear-gradient(180deg, #eaf6f2 0%, #dcefe6 100%);
+    }
+
+    .route-map-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.25rem;
+      margin: 0.75rem 0 1rem;
+      font-size: 0.85rem;
+    }
+
+    .map-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .map-legend .dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .map-note {
+      font-size: 0.9rem;
+      color: #555555;
+      margin: 0.25rem 0 1rem;
+    }
+
+    .gmaps-link {
+      display: inline-block;
+      padding: 0.55rem 1.1rem;
+      border-radius: 0.4rem;
+      background: var(--brand-dark);
+      color: #ffffff !important;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+
+    .gmaps-link:hover {
+      background: #1c3526;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="site-name">เที่ยวบ้านเรา</p>
+    <nav aria-label="เมนูหลัก">
+      <ul>
+        <li><a href="index.html">หน้าแรก</a></li>
+        <li><a href="places.html">ที่เที่ยว</a></li>
+        <li><a href="food.html">อาหาร</a></li>
+        <li><a href="plan.html">วางแผนเที่ยว</a></li>
+        <li><a href="travel.html">ข้อมูลการเดินทาง</a></li>
+	<li><a href="login.html">เข้าสู่ระบบ</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main>
+    <h1>แผนเที่ยวหนึ่งวัน</h1>
+    <p>ตารางเวลาแนะนำสำหรับเที่ยวตัวเมืองประจวบคีรีขันธ์ในหนึ่งวัน แบ่งเป็นช่วงเวลา พร้อมระบุว่าแต่ละช่วงควรไปที่ไหนบ้าง</p>
+
+    <section class="card">
+      <h2>ตารางเวลาและสถานที่ในแต่ละช่วง</h2>
+
+      <div class="timeline">
+        <div class="timeline-item">
+          <span class="time-badge">06:30 - 08:00 น. | ช่วงเช้าตรู่</span>
+          <h3>ชมพระอาทิตย์ขึ้นริมทะเล</h3>
+          <ul>
+            <li>
+              <strong>อ่าวมะนาว</strong>
+              <span class="note">ชมพระอาทิตย์ขึ้น ถ่ายรูปกับป้าย "We Love อ่าวมะนาว" และเดินเล่นชายหาด</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <span class="time-badge">08:00 - 09:30 น. | ช่วงเช้า</span>
+          <h3>เดินตลาดและไหว้พระขอพร</h3>
+          <ul>
+            <li>
+              <strong>ตลาดชุมชน / ตลาดเทศบาลเมือง</strong>
+              <span class="note">เลือกซื้อของสด อาหารเช้า และของฝากจากร้านค้าท้องถิ่น</span>
+            </li>
+            <li>
+              <strong>ศาลหลักเมืองประจวบคีรีขันธ์</strong>
+              <span class="note">แวะสักการะขอพรก่อนเริ่มเที่ยวต่อ</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <span class="time-badge">11:30 - 13:00 น. | ช่วงเที่ยง</span>
+          <h3>รับประทานอาหารพื้นถิ่น</h3>
+          <ul>
+            <li>
+              <strong>ร้านอาหารพื้นถิ่นในตัวเมือง</strong>
+              <span class="note">พักรับประทานอาหารเที่ยงและพักผ่อนก่อนเดินทางต่อช่วงบ่าย</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <span class="time-badge">13:30 - 16:00 น. | ช่วงบ่าย</span>
+          <h3>ขึ้นจุดชมวิวเมืองประจวบฯ</h3>
+          <ul>
+            <li>
+              <strong>เขาช่องกระจก</strong>
+              <span class="note">ขึ้นบันไดชมวัดบนยอดเขา มองเห็นตัวเมืองและอ่าวประจวบคีรีขันธ์แบบพาโนรามา</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="timeline-item">
+          <span class="time-badge">16:30 - 18:00 น. | ช่วงเย็น</span>
+          <h3>ชมวิถีชาวประมงและซื้อของฝากกลับ</h3>
+          <ul>
+            <li>
+              <strong>สะพานปลาประจวบคีรีขันธ์</strong>
+              <span class="note">ชมวิถีชีวิตชาวประมงและพระอาทิตย์ตกริมอ่าว</span>
+            </li>
+            <li>
+              <strong>ตลาดของฝากท้องถิ่น</strong>
+              <span class="note">เลือกซื้อของฝากก่อนเดินทางกลับ</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>แผนที่เส้นทางท่องเที่ยว</h2>
+      <p class="map-note">
+        ภาพประกอบด้านล่างแสดง <strong>ลำดับ</strong> การเดินทางไปแต่ละจุดตามตารางเวลาด้านบน
+        (เป็นแผนผังอย่างง่าย ไม่ใช่แผนที่มาตราส่วนจริง) หากต้องการนำทางจริงให้กดปุ่ม
+        "เปิดเส้นทางใน Google Maps" ด้านล่างภาพ
+      </p>
+
+      <div class="route-map-box">
+        <svg viewBox="0 0 800 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="แผนผังลำดับเส้นทางท่องเที่ยวหนึ่งวัน">
+          <!-- พื้นทะเล -->
+          <path d="M0,420 L0,300 C150,260 250,340 400,300 C550,260 650,330 800,280 L800,420 Z" fill="#bfe3f0"/>
+          <!-- พื้นแผ่นดิน -->
+          <path d="M0,300 C150,260 250,340 400,300 C550,260 650,330 800,280 L800,0 L0,0 Z" fill="#eef5ee"/>
+          <!-- ดวงอาทิตย์ -->
+          <circle cx="730" cy="55" r="28" fill="#ffd166"/>
+
+          <!-- เส้นทางเชื่อมจุด -->
+          <polyline points="80,110 200,185 260,125 385,225 505,145 625,235 705,165"
+                     fill="none" stroke="#274734" stroke-width="3" stroke-dasharray="7 7"/>
+
+          <!-- จุดที่ 1 อ่าวมะนาว -->
+          <circle cx="80" cy="110" r="16" fill="#f4c430" stroke="#fff" stroke-width="2"/>
+          <text x="80" y="115" text-anchor="middle" font-size="14" font-weight="bold" fill="#274734">1</text>
+          <text x="80" y="140" text-anchor="middle" font-size="13" fill="#274734">อ่าวมะนาว</text>
+
+          <!-- จุดที่ 2 ตลาดชุมชน -->
+          <circle cx="200" cy="185" r="16" fill="#e2b33c" stroke="#fff" stroke-width="2"/>
+          <text x="200" y="190" text-anchor="middle" font-size="14" font-weight="bold" fill="#274734">2</text>
+          <text x="200" y="215" text-anchor="middle" font-size="13" fill="#274734">ตลาดชุมชน</text>
+
+          <!-- จุดที่ 3 ศาลหลักเมือง -->
+          <circle cx="260" cy="125" r="16" fill="#e2b33c" stroke="#fff" stroke-width="2"/>
+          <text x="260" y="130" text-anchor="middle" font-size="14" font-weight="bold" fill="#274734">3</text>
+          <text x="260" y="105" text-anchor="middle" font-size="13" fill="#274734">ศาลหลักเมือง</text>
+
+          <!-- จุดที่ 4 ร้านอาหารพื้นถิ่น -->
+          <circle cx="385" cy="225" r="16" fill="#d2691e" stroke="#fff" stroke-width="2"/>
+          <text x="385" y="230" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">4</text>
+          <text x="385" y="255" text-anchor="middle" font-size="13" fill="#274734">ร้านอาหารพื้นถิ่น</text>
+
+          <!-- จุดที่ 5 เขาช่องกระจก -->
+          <circle cx="505" cy="145" r="16" fill="#274734" stroke="#fff" stroke-width="2"/>
+          <text x="505" y="150" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">5</text>
+          <text x="505" y="125" text-anchor="middle" font-size="13" fill="#274734">เขาช่องกระจก</text>
+
+          <!-- จุดที่ 6 สะพานปลา -->
+          <circle cx="625" cy="235" r="16" fill="#5b3a8e" stroke="#fff" stroke-width="2"/>
+          <text x="625" y="240" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">6</text>
+          <text x="625" y="265" text-anchor="middle" font-size="13" fill="#274734">สะพานปลา</text>
+
+          <!-- จุดที่ 7 ตลาดของฝาก -->
+          <circle cx="705" cy="165" r="16" fill="#5b3a8e" stroke="#fff" stroke-width="2"/>
+          <text x="705" y="170" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">7</text>
+          <text x="705" y="145" text-anchor="middle" font-size="13" fill="#274734">ตลาดของฝาก</text>
+        </svg>
+      </div>
+
+      <div class="map-legend">
+        <span><span class="dot" style="background:#f4c430"></span> เช้าตรู่</span>
+        <span><span class="dot" style="background:#e2b33c"></span> เช้า</span>
+        <span><span class="dot" style="background:#d2691e"></span> เที่ยง</span>
+        <span><span class="dot" style="background:#274734"></span> บ่าย</span>
+        <span><span class="dot" style="background:#5b3a8e"></span> เย็น</span>
+      </div>
+
+      <a class="gmaps-link"
+         href="https://www.google.com/maps/dir/%E0%B8%AD%E0%B9%88%E0%B8%B2%E0%B8%A7%E0%B8%A1%E0%B8%B0%E0%B8%99%E0%B8%B2%E0%B8%A7%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/%E0%B8%95%E0%B8%A5%E0%B8%B2%E0%B8%94%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/%E0%B8%A8%E0%B8%B2%E0%B8%A5%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%81%E0%B9%80%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%87%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/%E0%B9%80%E0%B8%82%E0%B8%B2%E0%B8%8A%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%81%20%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C/%E0%B8%AA%E0%B8%B0%E0%B8%9E%E0%B8%B2%E0%B8%99%E0%B8%9B%E0%B8%A5%E0%B8%B2%E0%B8%9B%E0%B8%A3%E0%B8%B0%E0%B8%88%E0%B8%A7%E0%B8%9A%E0%B8%84%E0%B8%B5%E0%B8%A3%E0%B8%B5%E0%B8%82%E0%B8%B1%E0%B8%99%E0%B8%98%E0%B9%8C"
+         target="_blank" rel="noopener">เปิดเส้นทางใน Google Maps ↗</a>
+    </section>
+
+    <a class="button" href="travel.html">ดูข้อมูลการเดินทาง</a>
+  </main>
+  <footer>
+    <p>อริยา038 | ใบงานฝึกปฏิบัติวิชาการสร้างเว็บไซต์ทางธุรกิจ</p>
+  </footer>
+</body>
+</html>
